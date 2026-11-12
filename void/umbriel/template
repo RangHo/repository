@@ -1,22 +1,30 @@
 # Template file for 'umbriel'
 pkgname=umbriel
-version=0.0.0
+version=0.1.0+git20261111
 revision=1
+_commit=0c1f125536f19dc62bcf277840bc503a1c756abf
 build_style=meson
-build_helper=qemu
+configure_args="-Dtests=disabled -Dharness=disabled -Dlocaled=disabled
+ -Dlcms2=enabled"
 hostmakedepends="pkg-config wayland-devel"
-makedepends="cairo-devel libxkbcommon-devel libinput-devel libei-devel eudev-libudev-devel pixman-devel libdrm-devel libdisplay-info-devel pango-devel tomlplusplus-devel json-c++ libxcb-devel libglvnd-devel jemalloc-devel wayland-protocols wlroots0.20-devel"
+makedepends="cairo-devel pango-devel libxkbcommon-devel libinput-devel
+ libei-devel eudev-libudev-devel pixman-devel libdrm-devel
+ libdisplay-info-devel lcms2-devel tomlplusplus-devel json-c++ libxcb-devel
+ xcb-util-wm-devel libglvnd-devel MesaLib-devel jemalloc-devel
+ wayland-devel wayland-protocols wlroots0.20-devel"
 depends="xdg-desktop-portal-umbriel xorg-server-xwayland"
-checkdepends="mesa-dri"
-short_desc="Minimal greetd login greeter with a bundled wlroots compositor"
-maintainer="Haris <plavpxl@proton.me>"
+short_desc="Wayland compositor built on wlroots"
+maintainer="RangHo Lee <hello@rangho.me>"
 license="MIT"
 homepage="https://github.com/noctalia-dev/umbriel"
-changelog="https://github.com/noctalia-dev/umbriel/releases"
-distfiles="https://github.com/noctalia-dev/umbriel/archive/refs/heads/main.tar.gz"
-checksum=68296048ae91789be8a25a6a91952a94ebcec8f2e5d6d473cfbf6cacb3a25453
+changelog="https://github.com/noctalia-dev/umbriel/commits/main"
+distfiles="https://github.com/noctalia-dev/umbriel/archive/${_commit}.tar.gz"
+checksum=7470aed3065d77215798fe3127f025994269aa413d5f9e647700653eba6eb6f3
 
 post_install() {
+	# systemd user units are useless on Void; start-umbriel falls back
+	# to launching the compositor directly
+	rm -r "${DESTDIR}/usr/lib/systemd"
 	vlicense LICENSE
 	vdoc README.md
 	vdoc PACKAGING.md
