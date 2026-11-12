@@ -1,0 +1,107 @@
+# Template file for 'kime'
+pkgname=kime
+version=3.2.0
+revision=1
+build_style=meson
+build_helper=rust
+configure_args="-Dcargo_profile=release -Dinstall_docs=false
+ -Dgtk3=enabled -Dgtk4=enabled -Dqt5=enabled -Dqt6=enabled
+ -Dcheck=enabled -Dindicator=enabled -Dcandidate_window=enabled
+ -Dxim=enabled -Dwayland=enabled
+ -Dqt5_plugindir=/usr/lib/qt5/plugins -Dqt6_plugindir=/usr/lib/qt6/plugins"
+# clang-sys (via bindgen) only dlopens the unversioned libclang.so,
+# which is shipped by clangXX-devel
+hostmakedepends="pkg-config cargo clang21-devel llvm21-devel
+ qt5-qmake qt5-host-tools qt6-base"
+makedepends="libxkbcommon-devel gtk+3-devel gtk4-devel qt5-devel
+ qt6-base-private-devel"
+short_desc="Korean IME"
+maintainer="RangHo <hello@rangho.me>"
+license="GPL-3.0-only"
+homepage="https://github.com/Riey/kime"
+changelog="https://github.com/Riey/kime/releases"
+distfiles="https://github.com/Riey/kime/archive/refs/tags/v${version}.tar.gz"
+checksum=be0c10830761833eb5b7573beef5065c0e0b77e32c9330ad185ce086332de170
+# libkime_engine.so has no versioned SONAME
+shlib_provides="libkime_engine.so"
+
+if [ "$CROSS_BUILD" ]; then
+	makedepends+=" rust-std"
+fi
+
+post_patch() {
+	# cargo output lives in target/<triple>/release when cross compiling;
+	# also pin dependencies to Cargo.lock like build_style=cargo does
+	if [ "$CROSS_BUILD" ]; then
+		vsed -i meson.build \
+			-e "s|'target' / 'release'|'target' / '${RUST_TARGET}' / 'release'|"
+	fi
+	vsed -i meson.build -e "s|cargo_args = \['--release'\]|cargo_args = ['--release', '--locked']|"
+
+	# typo in upstream script: "#@" instead of "$@"
+	vsed -i res/kime-xdg-autostart -e 's|"#@"|"$@"|'
+}
+
+post_install() {
+	vdoc README.md
+	vdoc README.ko.md
+	vdoc NOTICE.md
+	vdoc docs/CHANGELOG.md
+	vsconf res/default_config.yaml
+}
+
+kime-devel_package() {
+	depends="${sourcepkg}>=${version}_${revision}"
+	short_desc+=" - development files"
+	pkg_install() {
+		vmove usr/include
+	}
+}
+
+kime-xim_package() {
+	depends="${sourcepkg}>=${version}_${revision}"
+	short_desc+=" - XIM frontend"
+	pkg_install() {
+		vmove usr/bin/kime-xim
+	}
+}
+
+kime-wayland_package() {
+	depends="${sourcepkg}>=${version}_${revision}"
+	short_desc+=" - Wayland frontend"
+	pkg_install() {
+		vmove usr/bin/kime-wayland
+	}
+}
+
+kime-gtk3_package() {
+	depends="${sourcepkg}>=${version}_${revision}"
+	short_desc+=" - GTK3 IM module"
+	pkg_install() {
+		vmove usr/lib/gtk-3.0
+	}
+}
+
+kime-gtk4_package() {
+	depends="${sourcepkg}>=${version}_${revision}"
+	short_desc+=" - GTK4 IM module"
+	pkg_install() {
+		vmove usr/lib/gtk-4.0
+	}
+}
+
+kime-qt5_package() {
+	depends="${sourcepkg}>=${version}_${revision}"
+	short_desc+=" - Qt5 IM module"
+	pkg_install() {
+		vmove usr/lib/qt5
+	}
+}
+
+kime-qt6_package() {
+	depends="${sourcepkg}>=${version}_${revision}"
+	short_desc+=" - Qt6 IM module"
+	pkg_install() {
+		vmove usr/lib/qt6
+	}
+}
