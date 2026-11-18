@@ -1,0 +1,11 @@
+# Template file for 'rocq-build-meta'
+pkgname=rocq-build-meta
+version=0.0.0
+revision=1
+metapackage=yes
+depends="base-devel gmp-devel bubblewrap curl git rsync tar unzip
+	gtk+3-devel gtksourceview-devel"
+short_desc="Meta package to install everything needed for building Rocq/Coq"
+maintainer="RangHo Lee <hello@rangho.me>"
+license="Public Domain"
+homepage="https://rocq-prover.org/install"
