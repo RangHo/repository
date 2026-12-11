@@ -1,6 +1,6 @@
 # Template file for 'noctalia'
 pkgname=noctalia
-version=5.4.1
+version=5.7.0
 revision=1
 build_style=meson
 build_helper=qemu
@@ -19,7 +19,7 @@ license="MIT"
 homepage="https://noctalia.dev"
 changelog="https://github.com/noctalia-dev/noctalia/releases"
 distfiles="https://github.com/noctalia-dev/noctalia/archive/refs/tags/v${version}.tar.gz"
-checksum=6069d922e9d72488c74e4ce335314ce2203f08bd4641380bfe1bd137004597fa
+checksum=994d8c33051bc7abac63196e308ea668210d87cf41d7f4bbc408d5d371e37457
 
 if [ "$XBPS_CHECK_PKGS" ]; then
 	configure_args+=" -Dtests=enabled"
