@@ -1,6 +1,6 @@
 # Template file for 'noctalia-greeter'
 pkgname=noctalia-greeter
-version=1.7.0
+version=1.7.2
 revision=1
 build_style=meson
 build_helper=qemu
@@ -17,7 +17,7 @@ license="MIT"
 homepage="https://github.com/noctalia-dev/noctalia-greeter"
 changelog="https://github.com/noctalia-dev/noctalia-greeter/releases"
 distfiles="https://github.com/noctalia-dev/noctalia-greeter/archive/refs/tags/v${version}.tar.gz"
-checksum=5b092784c0147bb6739efc2e8146d2d07e3572a59d7a370e93092f9f56d4fcc8
+checksum=bec4e3bc62448ec46f39daf324245e4df9bcc4e4f1ae4b503d13d840bf99747b
 make_dirs="/var/lib/noctalia-greeter 0750 _greeter _greeter"
 
 post_patch() {
