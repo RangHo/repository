@@ -1,22 +1,23 @@
 # Template file for 'xdg-desktop-portal-umbriel'
 pkgname=xdg-desktop-portal-umbriel
-version=0.1.0+git20261106
+version=1.0.0
 revision=1
-_commit=56951426eb9931db3f1c57348f226c2427fba4f3
 build_style=meson
-configure_args="-Dtests=false -Dpicker=enabled"
+configure_args="-Dtests=false -Dpicker=true"
 hostmakedepends="pkg-config wayland-devel"
 makedepends="cairo-devel libdrm-devel pipewire-devel libgbm-devel
- sdbus-c++-devel tomlplusplus-devel json-c++ gtk4-devel wayland-devel
- wayland-protocols"
+ sdbus-c++-devel tomlplusplus-devel json-c++ wayland-devel wayland-protocols
+ fontconfig-devel freetype-devel glib-devel harfbuzz-devel libepoxy-devel
+ libglvnd-devel libjxl-devel librsvg-devel libwebp-devel libxkbcommon-devel
+ MesaLib-devel pango-devel stb"
 depends="xdg-desktop-portal"
 short_desc="Umbriel portal backend for xdg-desktop-portal"
 maintainer="RangHo Lee <hello@rangho.me>"
 license="MIT"
 homepage="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel"
-changelog="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/commits/main"
-distfiles="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/archive/${_commit}.tar.gz"
-checksum=9b06e0b352499dce6a6ed3147998645a0d9959f959c7480da5b6bc0fc41256a8
+changelog="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/releases"
+distfiles="https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/archive/refs/tags/v${version}.tar.gz"
+checksum=c0ed592a943da0d97f7f018dccb167138bcfcc277a28fac5f499cb48721c8877
 
 post_install() {
 	# systemd user unit is useless on Void; D-Bus activation uses Exec=
